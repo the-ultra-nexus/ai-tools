@@ -19,11 +19,15 @@ uv run --quiet --with edge-tts edge-tts \
   --write-media "$OUT_DIR/$NAME.mp3" 2>/dev/null
 
 if [ ! -f "$OUT_DIR/$NAME.mp3" ]; then
-  # 降级：系统 Samantha 音 + afconvert 转 m4a
-  TMP="/tmp/$NAME.aiff"
+  # 降级：系统 Samantha 音 + afconvert 转 m4a（仅 macOS）
+  if ! command -v say >/dev/null 2>&1; then
+    echo "edge-tts 失败，且非 macOS 无 say 可降级" >&2
+    exit 1
+  fi
+  TMP="${TMPDIR:-/tmp}/$NAME.aiff"
   say -v Samantha -o "$TMP" "$PHRASE" && \
-    afconvert -f m4af -d aac "$TMP" "$OUT_DIR/$NAME.m4a" && \
-    mv "$TMP" "$HOME/.Trash/" 2>/dev/null
+    afconvert -f m4af -d aac "$TMP" "$OUT_DIR/$NAME.m4a"
+  if [ -d "$HOME/.Trash" ]; then mv "$TMP" "$HOME/.Trash/" 2>/dev/null; else rm -f "$TMP"; fi
   echo "$NAME.m4a (降级 Samantha)"
 else
   echo "$NAME.mp3 OK"
