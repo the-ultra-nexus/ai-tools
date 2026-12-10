@@ -6,11 +6,11 @@
 
 按需手动运行，为闪卡单词/短语生成音频文件，挂到卡片背面。
 
-脚本随 `~/projects/opensource/ai-tools` 仓库管理，本文件是它的详情文档；改完提交并跑 `sync.sh` 同步到 magpie library。
+脚本随 `~/projects/opensource/ai-tools` 仓库管理，本文件是它的详情文档；改完提交并推送，再到 `~/agent-env` 跑 `node bin/skills-sync.mjs flashcard` 重新 vendor。
 
 ```bash
-~/.config/magpie/library/skills/flashcard/scripts/tts-flashcard.sh "<英文短语>" "<文件名>" "<输出目录>"
-# 如: ~/.config/magpie/library/skills/flashcard/scripts/tts-flashcard.sh "artificial" "artificial" "<卡片目录>/../T-附件/audio"
+~/.claude/skills/flashcard/scripts/tts-flashcard.sh "<英文短语>" "<文件名>" "<输出目录>"
+# 如: ~/.claude/skills/flashcard/scripts/tts-flashcard.sh "artificial" "artificial" "<卡片目录>/../T-附件/audio"
 ```
 
 输出：`<输出目录>/<文件名>.mp3`（由调用方传入，脚本不写死路径）

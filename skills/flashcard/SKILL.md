@@ -228,5 +228,5 @@ grep -c "SR:" 文件.md    # 改前改后各跑一次，一致=进度没丢
 ## 边界
 
 - **只在用户要求时**往卡片目录写文件
-- 本文件与 `scripts/` 随 ai-tools 仓库管理：改仓库里的 `skills/flashcard/`，提交后跑 `sync.sh` 同步到 magpie library
+- 本文件与 `scripts/` 的真源在 ai-tools 仓库：改这里并推送，再到 `~/agent-env` 跑 `node bin/skills-sync.mjs flashcard` 重新 vendor（副本哈希由 doctor 校验）
 - 卡片目录里的另外两份规范（`记忆卡片方法论.md` 理论层、`SR插件制卡最佳实践.md` 插件机制层）是数据侧文档，别改，除非用户明确要求；需要深入时按需读
