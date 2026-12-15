@@ -113,7 +113,18 @@ def fail(message, hint=""):
     sys.exit(1)
 
 
+def force_utf8_stdio():
+    # Windows 控制台默认 GBK，网页摘要里的 emoji/生僻字会让 print 直接抛
+    # UnicodeEncodeError；调用方通常按 UTF-8 读输出，这里统一改成 UTF-8。
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def main():
+    force_utf8_stdio()
     parser = argparse.ArgumentParser(
         description="DeepSeek 联网搜索 API\nhttps://api-docs.deepseek.com/guides/search"
     )
